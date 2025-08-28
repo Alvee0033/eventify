@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Eventify</title>
+    <meta name="description" content="Manage events, view analytics, and oversee your university club events on Eventify.">
+    
+    <!-- Tailwind CSS -->
+    <link href="./styles/output.css" rel="stylesheet">
+    
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg">
+</head>
+<body class="bg-brand-surface text-brand-text font-body min-h-screen">
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-brand-card to-brand-card/80 border-r border-white/10 flex-shrink-0 backdrop-blur-sm">
+            <!-- Logo Section -->
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center glow-effect group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-gradient">Eventify</span>
+                        <p class="text-xs text-brand-muted font-medium">Admin Panel</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-6 space-y-2">
+                <a href="admin-dashboard.html" class="flex items-center space-x-3 px-3 py-2 bg-gradient-to-r from-brand-primary/20 to-brand-primary/10 text-brand-primary rounded-lg font-medium border border-brand-primary/20 shadow-lg hover:shadow-xl hover:shadow-brand-primary/20 transition-all duration-300 group">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                    </svg>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                
+                <a href="create-event.html" class="flex items-center space-x-3 px-3 py-2 text-brand-muted hover:text-brand-text hover:bg-white/5 rounded-lg transition-all duration-300 group hover:shadow-lg hover:shadow-brand-accent/20">
+                    <div class="w-4 h-4 bg-gradient-to-br from-brand-accent/20 to-brand-accent/10 rounded-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-3 h-3 text-brand-accent" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <span class="font-medium text-sm">Create Event</span>
+                </a>
+            </nav>
+
+            <!-- Profile Section -->
+            <div class="p-6 border-t border-white/10 mt-auto">
+                <div class="bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center ring-2 ring-white/10" id="user-avatar">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-brand-text text-sm" id="user-name">Admin</p>
+                            <p class="text-xs text-brand-muted" id="user-email">admin@eventify.com</p>
+                        </div>
+                    </div>
+                    
+                    <button id="logout-btn" class="w-full flex items-center justify-center space-x-2 px-3 py-2 text-brand-danger hover:bg-brand-danger/10 rounded-lg transition-all duration-300 font-medium text-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-2.293 2.293z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto bg-gradient-to-br from-brand-surface via-brand-surface to-brand-surface/95">
+            <!-- Top Bar -->
+            <div class="bg-gradient-to-r from-brand-card/80 to-brand-card/60 border-b border-white/10 px-6 py-4 backdrop-blur-sm">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-brand-text mb-1">Admin Dashboard</h1>
+                        <p class="text-brand-muted">Welcome back, <span id="welcome-name" class="text-brand-primary font-semibold">Admin</span>! 👋</p>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 text-brand-muted hover:text-brand-text transition-all duration-300 rounded-xl hover:bg-white/5 hover:scale-105">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 000 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="p-6 space-y-6 max-w-7xl mx-auto">
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div id="total-events-card" class="card p-6 text-center hover:scale-105 transition-all duration-300 group cursor-pointer max-w-sm mx-auto w-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-primary/20 to-brand-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-brand-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-brand-text mb-2" id="total-events">0</h3>
+                        <p class="text-brand-muted font-medium">Total Events</p>
+                        <div class="w-12 h-1 bg-gradient-to-r from-brand-primary to-brand-accent rounded-full mx-auto mt-3"></div>
+                        <p class="text-xs text-brand-primary mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Click for details</p>
+                    </div>
+
+                    <div id="upcoming-events-card" class="card p-6 text-center hover:scale-105 transition-all duration-300 group cursor-pointer max-w-sm mx-auto w-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-success/20 to-brand-success/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-brand-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-brand-text mb-2" id="upcoming-events">0</h3>
+                        <p class="text-brand-muted font-medium">Upcoming Events</p>
+                        <div class="w-12 h-1 bg-gradient-to-r from-brand-success to-brand-success/60 rounded-full mx-auto mt-3"></div>
+                        <p class="text-xs text-brand-success mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Click for details</p>
+                    </div>
+
+                    <div id="track-views-card" class="card p-6 text-center hover:scale-105 transition-all duration-300 group cursor-pointer max-w-sm mx-auto w-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-brand-text mb-2" id="total-views">0</h3>
+                        <p class="text-brand-muted font-medium">Track Views</p>
+                        <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mx-auto mt-3"></div>
+                        <p class="text-xs text-blue-500 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Click for details</p>
+                    </div>
+                </div>
+
+                <!-- Event Selection for Analytics -->
+                <div class="space-y-4 max-w-6xl mx-auto">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-xl font-bold text-brand-text mb-1">Event Analytics</h2>
+                            <p class="text-brand-muted text-sm">Select an event to view detailed analytics and performance metrics</p>
+                        </div>
+                        <div class="flex space-x-3">
+                            <select id="event-selector" class="px-4 py-2 bg-brand-card border border-white/10 rounded-lg text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary/50">
+                                <option value="">Select an Event</option>
+                            </select>
+                            <button id="refresh-analytics" class="btn btn-secondary px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300 text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                                </svg>
+                                Refresh Analytics
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Grid -->
+                    <div id="analytics-content" class="hidden">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Event Views Card -->
+                            <div class="card p-6 hover:shadow-xl transition-all duration-300">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-brand-text" id="selected-event-views">-</p>
+                                        <p class="text-sm text-brand-muted">Total Views</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Today:</span>
+                                        <span class="text-brand-text font-medium" id="today-views">-</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">This Week:</span>
+                                        <span class="text-brand-text font-medium" id="week-views">-</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">This Month:</span>
+                                        <span class="text-brand-text font-medium" id="month-views">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Event Popularity Card -->
+                            <div class="card p-6 hover:shadow-xl transition-all duration-300">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-green-500/20 to-green-600/10 rounded-xl flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-brand-text" id="popularity-score">-</p>
+                                        <p class="text-sm text-brand-muted">Popularity Score</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Views Rank:</span>
+                                        <span class="text-brand-text font-medium" id="views-rank">-</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Attendees Rank:</span>
+                                        <span class="text-brand-text font-medium" id="attendees-rank">-</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Trending:</span>
+                                        <span class="text-brand-text font-medium" id="trending-status">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Top Attended Events Card -->
+                            <div class="card p-6 hover:shadow-xl transition-all duration-300">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500/20 to-purple-600/10 rounded-xl flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-brand-text" id="top-attended-count">-</p>
+                                        <p class="text-sm text-brand-muted">Top Attended</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Current Rank:</span>
+                                        <span class="text-brand-text font-medium" id="current-rank">-</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Attendees:</span>
+                                        <span class="text-brand-text font-medium" id="selected-event-attendees">-</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-brand-muted">Capacity:</span>
+                                        <span class="text-brand-text font-medium" id="event-capacity">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Events Section - Moved to Bottom -->
+                <div class="space-y-4 max-w-6xl mx-auto">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-xl font-bold text-brand-text mb-1">Event Management</h2>
+                            <p class="text-brand-muted text-sm">Manage and organize your university club events</p>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button id="refresh-events" class="btn btn-secondary px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300 text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                                </svg>
+                                Refresh
+                            </button>
+                            <a href="create-event.html" class="btn btn-primary px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300 shadow-lg text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                                </svg>
+                                Create Event
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Events List -->
+                    <div id="admin-events" class="space-y-4">
+                        <!-- Loading State -->
+                        <div id="events-loading" class="text-center py-12">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-primary/20 to-brand-accent/20 rounded-2xl mb-4">
+                                <svg class="w-8 h-8 text-brand-primary animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <p class="text-brand-muted">Loading your events...</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="events-empty" class="text-center py-12 hidden">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-primary/20 to-brand-accent/20 rounded-2xl mb-4">
+                                <svg class="w-8 h-8 text-brand-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-brand-text mb-2">No Events Created Yet</h3>
+                            <p class="text-brand-muted mb-6">Start creating events to manage your university club activities.</p>
+                            <a href="create-event.html" class="btn btn-primary px-6 py-3 rounded-lg font-medium hover:scale-105 transition-transform duration-300 shadow-lg">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                                </svg>
+                                Create Your First Event
+                            </a>
+                        </div>
+
+                        <!-- Events will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modals -->
+    <!-- Total Events Modal -->
+    <div id="total-events-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card max-w-4xl w-full max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+                <div class="p-6 border-b border-white/10">
+                    <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-brand-text">Total Events Overview</h3>
+                <button onclick="adminDashboardPage.hideModal('total-events-modal')" class="text-brand-muted hover:text-brand-text transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="total-events-content" class="space-y-4">
+                <!-- Content will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Events Modal -->
+    <div id="upcoming-events-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card max-w-4xl w-full max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+                <div class="p-6 border-b border-white/10">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-brand-text">Upcoming Events Details</h3>
+                        <button onclick="adminDashboardPage.hideModal('upcoming-events-modal')" class="text-brand-muted hover:text-brand-text transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="upcoming-events-content" class="space-y-4">
+                        <!-- Content will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Scripts -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, getDocs, query, orderBy, where, doc, deleteDoc, onSnapshot, updateDoc, getDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyASOYZU9OI454p5t9obtZP3mkA6ncawCBw",
+            authDomain: "eventify-5e54d.firebaseapp.com",
+            projectId: "eventify-5e54d",
+            storageBucket: "eventify-5e54d.firebasestorage.app",
+            messagingSenderId: "1035518806464",
+            appId: "1:1035518806464:web:c5fb9df49b319cd639a025",
+            measurementId: "G-0ZC704LYMG"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let allEvents = [];
+        let attendeeCountsCache = {};
+        let lastCacheUpdate = 0;
+        const CACHE_DURATION = 30000; // 30 seconds cache
+        
+        // Helper function to extract user name from various field formats
+        function extractUserName(userData) {
+            if (!userData) {
+                console.log('extractUserName: No userData provided');
+                return 'Unknown User';
+            }
+            
+            console.log('extractUserName: Processing userData:', userData);
+            
+            // Try different possible name fields
+            const possibleNameFields = [
+                'displayName',
+                'name', 
+                'fullName',
+                'firstName',
+                'first_name',
+                'userName',
+                'username'
+            ];
+            
+            for (const field of possibleNameFields) {
+                if (userData[field] && userData[field].trim()) {
+                    console.log(`extractUserName: Found name in field '${field}': ${userData[field].trim()}`);
+                    return userData[field].trim();
+                }
+            }
+            
+            console.log('extractUserName: No name fields found, trying email extraction');
+            
+            // If no name field found, try to extract from email
+            if (userData.email) {
+                const emailName = userData.email.split('@')[0];
+                // Capitalize first letter and replace dots/underscores with spaces
+                const extractedName = emailName.charAt(0).toUpperCase() + emailName.slice(1).replace(/[._]/g, ' ');
+                console.log(`extractUserName: Extracted name from email: ${extractedName}`);
+                return extractedName;
+            }
+            
+            console.log('extractUserName: No email found, returning Unknown User');
+            return 'Unknown User';
+        }
+
+        // Check authentication
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'auth-new.html';
+                return;
+            }
+            
+            // Update user info
+            const userName = document.getElementById('user-name');
+            const userEmail = document.getElementById('user-email');
+            const welcomeName = document.getElementById('welcome-name');
+            
+            if (userName) userName.textContent = user.displayName || 'Admin';
+            if (userEmail) userEmail.textContent = user.email;
+            if (welcomeName) welcomeName.textContent = user.displayName || 'Admin';
+            
+            // Load dashboard data
+            loadDashboardData();
+        });
+
+        // Refresh data when page becomes visible (in case user has multiple tabs)
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && auth.currentUser) {
+                console.log('Page became visible, refreshing data...');
+                updateStats();
+            }
+        });
+
+        // Setup real-time listener for events
+        function setupRealTimeListener() {
+            const eventsRef = collection(db, 'events');
+            const eventsQuery = query(eventsRef, orderBy('createdAt', 'desc'));
+            
+            return onSnapshot(eventsQuery, async (snapshot) => {
+                console.log('Real-time update received');
+                
+                allEvents = [];
+                snapshot.forEach((doc) => {
+                    const eventData = { id: doc.id, ...doc.data() };
+                        allEvents.push(eventData);
+                });
+
+                console.log('Updated events:', allEvents);
+                console.log('Number of events updated:', allEvents.length);
+
+                // Update stats and display
+                await updateStats();
+                displayEvents();
+                
+                // Update any open modals
+                updateOpenModals();
+            }, (error) => {
+                console.error('Real-time listener error:', error);
+            });
+        }
+
+        // Setup real-time attendee listeners for each event (optimized)
+        function setupAttendeeListeners() {
+            // Remove any existing listeners
+            if (window.attendeeListeners) {
+                window.attendeeListeners.forEach(unsubscribe => unsubscribe());
+            }
+            
+            window.attendeeListeners = [];
+            
+            // Only set up listeners for events that exist
+            if (allEvents.length === 0) return;
+            
+            // Set up a single listener for all events instead of individual listeners
+            const eventsRef = collection(db, 'events');
+            const unsubscribe = onSnapshot(eventsRef, (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === 'modified') {
+                        const eventData = change.doc.data();
+                        const eventIndex = allEvents.findIndex(e => e.id === change.doc.id);
+                        if (eventIndex !== -1) {
+                            allEvents[eventIndex].attendeeCount = eventData.attendeeCount || 0;
+                            // Update display efficiently
+                            displayEvents();
+                            updateStats();
+                        }
+                    }
+                });
+            }, (error) => {
+                console.error('Error in events listener:', error);
+            });
+            
+            window.attendeeListeners.push(unsubscribe);
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                console.log('Loading dashboard data...');
+                
+                // Load events first and show them immediately
+                const eventsRef = collection(db, 'events');
+                const eventsQuery = query(eventsRef, orderBy('createdAt', 'desc'));
+                const eventsSnapshot = await getDocs(eventsQuery);
+                
+                allEvents = [];
+                eventsSnapshot.forEach((doc) => {
+                    const eventData = { id: doc.id, ...doc.data() };
+                    allEvents.push(eventData);
+                });
+
+                console.log('Loaded events:', allEvents);
+                console.log('Number of events loaded:', allEvents.length);
+                
+                // Show events immediately with basic stats
+                await updateStats();
+                displayEvents();
+                
+                // Setup UI components
+                setupStatisticsListeners();
+                populateEventSelector();
+                
+                // Setup real-time listeners
+                setupRealTimeListener();
+                
+                // Load attendee counts in background (non-blocking)
+                loadAttendeeCountsInBackground();
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                const eventsContainer = document.getElementById('admin-events');
+                eventsContainer.innerHTML = '<div class="text-center py-12"><div class="text-red-400">Failed to load events. Please refresh the page.</div></div>';
+            }
+        }
+
+        // Load attendee counts in background (optimized and non-blocking)
+        async function loadAttendeeCountsInBackground() {
+            try {
+                console.log('Loading attendee counts in background...');
+                
+                // Check cache first
+                const now = Date.now();
+                if (attendeeCountsCache && (now - lastCacheUpdate) < CACHE_DURATION) {
+                    console.log('Using cached attendee counts');
+                    allEvents.forEach(event => {
+                        event.attendeeCount = attendeeCountsCache[event.id] || 0;
+                    });
+                    displayEvents();
+                    await updateStats();
+                    return;
+                }
+                
+                // Use a more efficient approach - get all registrations in parallel
+                const allUsersRef = collection(db, 'users');
+                const allUsersSnapshot = await getDocs(allUsersRef);
+                
+                // Create all registration queries in parallel
+                const registrationPromises = allUsersSnapshot.docs.map(async (userDoc) => {
+                    try {
+                        const userRegistrationsRef = collection(db, 'users', userDoc.id, 'registrations');
+                        const userRegistrationsSnapshot = await getDocs(userRegistrationsRef);
+                        return userRegistrationsSnapshot.docs.map(doc => doc.data());
+                    } catch (error) {
+                        console.warn(`Failed to load registrations for user ${userDoc.id}:`, error);
+                        return [];
+                    }
+                });
+                
+                // Wait for all registration queries to complete
+                const allRegistrations = await Promise.all(registrationPromises);
+                
+                // Count registrations for each event
+                const eventAttendeeCounts = {};
+                
+                allRegistrations.flat().forEach(registration => {
+                    const eventId = registration.eventId;
+                    if (eventId) {
+                        eventAttendeeCounts[eventId] = (eventAttendeeCounts[eventId] || 0) + 1;
+                    }
+                });
+                
+                // Update cache
+                attendeeCountsCache = eventAttendeeCounts;
+                lastCacheUpdate = now;
+                
+                console.log('Calculated attendee counts:', eventAttendeeCounts);
+                
+                // Update the allEvents array with accurate counts
+                allEvents.forEach(event => {
+                    event.attendeeCount = eventAttendeeCounts[event.id] || 0;
+                });
+                
+                // Sync the accurate counts back to Firebase event documents
+                const syncPromises = allEvents.map(async (event) => {
+                    try {
+                        const eventRef = doc(db, 'events', event.id);
+                        const eventDoc = await getDoc(eventRef);
+                        if (eventDoc.exists()) {
+                            const currentData = eventDoc.data();
+                            const storedCount = currentData.attendeeCount || 0;
+                            const calculatedCount = eventAttendeeCounts[event.id] || 0;
+                            
+                            // Only update if there's a discrepancy
+                            if (storedCount !== calculatedCount) {
+                                console.log(`Syncing attendee count for event ${event.id}: ${storedCount} → ${calculatedCount}`);
+                                await updateDoc(eventRef, { 
+                                    attendeeCount: calculatedCount,
+                                    updatedAt: serverTimestamp()
+                                });
+                            }
+                        }
+                    } catch (error) {
+                        console.warn(`Failed to sync attendee count for event ${event.id}:`, error);
+                    }
+                });
+                
+                // Wait for all sync operations to complete
+                await Promise.all(syncPromises);
+                
+                // Update display with new attendee counts
+                displayEvents();
+                await updateStats();
+                
+                console.log('Updated events with accurate attendee counts and synced to Firebase');
+                
+            } catch (error) {
+                console.error('Error loading attendee counts:', error);
+            }
+        }
+
+        // Update open modals with fresh data
+        function updateOpenModals() {
+            // Check which modals are open and update them
+            if (!document.getElementById('total-events-modal').classList.contains('hidden')) {
+                populateTotalEventsModal();
+            }
+            if (!document.getElementById('upcoming-events-modal').classList.contains('hidden')) {
+                populateUpcomingEventsModal();
+            }
+        }
+
+        // Update dashboard stats (optimized)
+        async function updateStats() {
+            const totalEventsEl = document.getElementById('total-events');
+            const upcomingEventsEl = document.getElementById('upcoming-events');
+            const totalViewsEl = document.getElementById('total-views');
+
+            const totalEvents = allEvents.length;
+            const now = new Date();
+            const upcomingEvents = allEvents.filter(event => {
+                if (!event.startAt) return false;
+                const eventDate = new Date(event.startAt.seconds * 1000);
+                return eventDate > now;
+            }).length;
+            
+            // Calculate total views
+            const totalViews = allEvents.reduce((sum, event) => sum + (event.viewCount || 0), 0);
+
+            console.log('Final stats - Total Events:', totalEvents, 'Upcoming:', upcomingEvents, 'Total Views:', totalViews);
+
+            // Update DOM elements efficiently
+            if (totalEventsEl) totalEventsEl.textContent = totalEvents;
+            if (upcomingEventsEl) upcomingEventsEl.textContent = upcomingEvents;
+            if (totalViewsEl) totalViewsEl.textContent = totalViews;
+
+            // Store stats for modals
+            window.dashboardStats = {
+                totalEvents,
+                upcomingEvents,
+                totalViews,
+                allEvents
+            };
+        }
+
+        // Populate event selector dropdown (optimized)
+        function populateEventSelector() {
+            const selector = document.getElementById('event-selector');
+            if (!selector) return;
+
+            // Clear existing options except the first one
+            selector.innerHTML = '<option value="">Select an Event</option>';
+
+            // Add events to selector efficiently
+            const fragment = document.createDocumentFragment();
+            allEvents.forEach(event => {
+                const option = document.createElement('option');
+                option.value = event.id;
+                option.textContent = event.title;
+                fragment.appendChild(option);
+            });
+            selector.appendChild(fragment);
+
+            // Add change event listener only once
+            if (!selector.hasAttribute('data-listener-added')) {
+                selector.addEventListener('change', function() {
+                    const selectedEventId = this.value;
+                    if (selectedEventId) {
+                        const selectedEvent = allEvents.find(e => e.id === selectedEventId);
+                        if (selectedEvent) {
+                            showEventAnalytics(selectedEvent);
+                        }
+                    } else {
+                        hideEventAnalytics();
+                    }
+                });
+                selector.setAttribute('data-listener-added', 'true');
+            }
+        }
+
+        // Show event analytics
+        function showEventAnalytics(event) {
+            const analyticsContent = document.getElementById('analytics-content');
+            if (!analyticsContent) return;
+
+            // Calculate analytics for the selected event
+            const views = event.viewCount || 0;
+            const attendees = event.attendeeCount || 0;
+            const capacity = event.capacity || 'Unlimited';
+            
+            // Calculate popularity score
+            const popularityScore = Math.round((views * 0.4) + (attendees * 0.6));
+            
+            // Calculate ranks
+            const sortedByViews = [...allEvents].sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
+            const viewsRank = sortedByViews.findIndex(e => e.id === event.id) + 1;
+            
+            const sortedByAttendees = [...allEvents].sort((a, b) => (b.attendeeCount || 0) - (a.attendeeCount || 0));
+            const attendeesRank = sortedByAttendees.findIndex(e => e.id === event.id) + 1;
+            
+            // Determine trending status
+            let trendingStatus = 'Stable';
+            if (popularityScore > 80) trendingStatus = 'Trending';
+            else if (popularityScore > 50) trendingStatus = 'Growing';
+            else if (popularityScore < 20) trendingStatus = 'Low';
+
+            // Calculate time-based views (simulated)
+            const todayViews = Math.floor(views * 0.3);
+            const weekViews = Math.floor(views * 0.7);
+            const monthViews = Math.floor(views * 0.9);
+
+            // Update analytics display
+            document.getElementById('selected-event-views').textContent = views;
+            document.getElementById('today-views').textContent = todayViews;
+            document.getElementById('week-views').textContent = weekViews;
+            document.getElementById('month-views').textContent = monthViews;
+            
+            document.getElementById('popularity-score').textContent = popularityScore;
+            document.getElementById('views-rank').textContent = `${viewsRank}/${allEvents.length}`;
+            document.getElementById('attendees-rank').textContent = `${attendeesRank}/${allEvents.length}`;
+            document.getElementById('trending-status').textContent = trendingStatus;
+            
+            document.getElementById('top-attended-count').textContent = attendees;
+            document.getElementById('current-rank').textContent = `${attendeesRank}/${allEvents.length}`;
+            document.getElementById('selected-event-attendees').textContent = attendees;
+            document.getElementById('event-capacity').textContent = capacity;
+
+            // Show analytics content
+            analyticsContent.classList.remove('hidden');
+        }
+
+        // Hide event analytics
+        function hideEventAnalytics() {
+            const analyticsContent = document.getElementById('analytics-content');
+            if (analyticsContent) {
+                analyticsContent.classList.add('hidden');
+            }
+        }
+
+        // Display events in admin panel (optimized)
+        function displayEvents() {
+            const eventsContainer = document.getElementById('admin-events');
+            const eventsLoading = document.getElementById('events-loading');
+            const eventsEmpty = document.getElementById('events-empty');
+
+            // Hide loading
+            if (eventsLoading) {
+                eventsLoading.classList.add('hidden');
+            }
+
+            if (allEvents.length === 0) {
+                if (eventsEmpty) eventsEmpty.classList.remove('hidden');
+                return;
+            }
+
+            // Hide empty state
+            if (eventsEmpty) eventsEmpty.classList.add('hidden');
+
+            // Use document fragment for better performance
+            const fragment = document.createDocumentFragment();
+            
+            // Pre-format dates for better performance
+            const now = new Date();
+            
+            allEvents.forEach(event => {
+                const startDate = event.startAt ? new Date(event.startAt.seconds * 1000) : now;
+                const formattedDate = startDate.toLocaleDateString();
+                const formattedTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                const eventCard = document.createElement('div');
+                eventCard.className = 'card p-6 hover:shadow-xl transition-all duration-300';
+                eventCard.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <h3 class="text-xl font-semibold text-brand-text">${event.title}</h3>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400">
+                                        ${event.status || 'upcoming'}
+                                    </span>
+                                </div>
+                                <p class="text-brand-muted mb-4 line-clamp-2">${event.description || 'No description available'}</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-brand-text">${formattedDate}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-brand-text">${formattedTime}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-brand-text">${event.location || 'Location TBD'}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                        </svg>
+                                    <span class="text-brand-text">${event.attendeeCount || 0} attending</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col space-y-2 ml-4">
+                                <button class="btn btn-accent text-xs px-3 py-1" onclick="viewEventAttendees('${event.id}', '${event.title}')">
+                                    <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                    </svg>
+                                    Attendees (${event.attendeeCount || 0})
+                                </button>
+                                <button class="btn btn-secondary text-xs px-3 py-1" onclick="editEvent('${event.id}')">
+                                    Edit
+                                </button>
+                                <button class="btn btn-danger text-xs px-3 py-1" onclick="deleteEvent('${event.id}')">
+                                    Delete
+                                </button>
+                        </div>
+                    </div>
+                `;
+                
+                fragment.appendChild(eventCard);
+            });
+
+            // Clear and append all events at once
+            eventsContainer.innerHTML = '';
+            eventsContainer.appendChild(fragment);
+        }
+
+        // Global functions for event actions
+        window.editEvent = function(eventId) {
+            try {
+                console.log('Edit event called with ID:', eventId);
+                console.log('All events:', allEvents);
+                
+                const event = allEvents.find(e => e.id === eventId);
+                console.log('Found event:', event);
+                
+                if (!event) {
+                    showToast('Event not found', 'error');
+                    return;
+                }
+
+                // Store event data in localStorage for edit page
+                const eventDataString = JSON.stringify(event);
+                console.log('Storing event data in localStorage:', eventDataString);
+                localStorage.setItem('editEventData', eventDataString);
+                
+                // Redirect to edit page
+                console.log('Redirecting to edit-event.html');
+                window.location.href = 'edit-event.html';
+            } catch (error) {
+                console.error('Error preparing edit:', error);
+                showToast('Failed to prepare edit operation', 'error');
+            }
+        };
+
+        window.deleteEvent = async function(eventId) {
+            try {
+                const event = allEvents.find(e => e.id === eventId);
+                if (!event) {
+                    showToast('Event not found', 'error');
+                    return;
+                }
+
+                // Show beautiful delete confirmation
+                showDeleteConfirmation(event.title, eventId);
+            } catch (error) {
+                console.error('Error preparing delete:', error);
+                showToast('Failed to prepare delete operation', 'error');
+            }
+        };
+
+        // Beautiful delete confirmation popup
+        function showDeleteConfirmation(eventTitle, eventId) {
+            // Create modal backdrop
+            const backdrop = document.createElement('div');
+            backdrop.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+            backdrop.id = 'delete-confirmation-backdrop';
+            
+            // Create modal content
+            const modal = document.createElement('div');
+            modal.className = 'card max-w-md w-full p-6 transform scale-95 opacity-0 transition-all duration-300';
+            modal.innerHTML = `
+                <div class="text-center">
+                    <!-- Warning Icon -->
+                    <div class="w-20 h-20 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h3 class="text-xl font-bold text-brand-text mb-3">Delete Event</h3>
+                    
+                    <!-- Message -->
+                    <p class="text-brand-muted mb-6">
+                        Are you sure you want to delete 
+                        <span class="font-semibold text-brand-text">"${eventTitle}"</span>?
+                    </p>
+                    <p class="text-sm text-red-400 mb-6">This action cannot be undone.</p>
+                    
+                    <!-- Buttons -->
+                    <div class="flex space-x-3">
+                        <button onclick="cancelDelete()" class="flex-1 btn btn-secondary px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300">
+                            Cancel
+                        </button>
+                        <button onclick="confirmDelete('${eventId}')" class="flex-1 btn btn-danger px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Delete Event
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add to page
+            backdrop.appendChild(modal);
+            document.body.appendChild(backdrop);
+            
+            // Animate in
+            setTimeout(() => {
+                modal.classList.remove('scale-95', 'opacity-0');
+                modal.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        // Cancel delete function
+        window.cancelDelete = function() {
+            const backdrop = document.getElementById('delete-confirmation-backdrop');
+            if (backdrop) {
+                backdrop.remove();
+            }
+        };
+
+        // Confirm delete function
+        window.confirmDelete = async function(eventId) {
+            try {
+                // Show loading state
+                const deleteBtn = document.querySelector('button[onclick*="confirmDelete"]');
+                if (deleteBtn) {
+                    deleteBtn.innerHTML = `
+                        <svg class="w-4 h-4 mr-2 animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                        </svg>
+                        Deleting...
+                    `;
+                    deleteBtn.disabled = true;
+                }
+
+                // Delete the event from Firestore
+                const eventRef = doc(db, 'events', eventId);
+                await deleteDoc(eventRef);
+                
+                // Remove from local array
+                allEvents = allEvents.filter(e => e.id !== eventId);
+                
+                // Update display
+                await updateStats();
+                displayEvents();
+                
+                // Show success message
+                showToast('Event deleted successfully!', 'success');
+                
+                // Close modal with animation
+                const backdrop = document.getElementById('delete-confirmation-backdrop');
+                if (backdrop) {
+                    const modal = backdrop.querySelector('.card');
+                    modal.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => {
+                        backdrop.remove();
+                    }, 300);
+                }
+                
+            } catch (error) {
+                console.error('Error deleting event:', error);
+                showToast('Failed to delete event. Please try again.', 'error');
+                
+                // Reset button
+                const deleteBtn = document.querySelector('button[onclick*="confirmDelete"]');
+                if (deleteBtn) {
+                    deleteBtn.innerHTML = `
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        Delete Event
+                    `;
+                    deleteBtn.disabled = false;
+                }
+            }
+        };
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg font-medium transform translate-x-full transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' :
+                type === 'error' ? 'bg-red-500 text-white' :
+                type === 'warning' ? 'bg-yellow-500 text-white' :
+                'bg-blue-500 text-white'
+            }`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+            }, 10);
+            
+            // Auto remove
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Refresh events with enhanced animation
+        document.getElementById('refresh-events').addEventListener('click', async () => {
+            const refreshBtn = document.getElementById('refresh-events');
+            const originalText = refreshBtn.innerHTML;
+            
+            // Show loading state
+            refreshBtn.innerHTML = `
+                <svg class="w-4 h-4 mr-2 animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                </svg>
+                Refreshing...
+            `;
+            refreshBtn.disabled = true;
+            refreshBtn.classList.add('loading-button');
+            
+            try {
+                // Add rotation animation to the refresh icon
+                refreshBtn.style.transform = 'rotate(360deg)';
+                refreshBtn.style.transition = 'transform 0.5s ease-in-out';
+                
+                // Clear cache to force fresh calculation
+                attendeeCountsCache = {};
+                lastCacheUpdate = 0;
+                
+                // Load data with animation
+                await loadDashboardData();
+                
+                // Show success toast
+                showToast('Events and attendee counts refreshed successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error refreshing events:', error);
+                showToast('Failed to refresh events. Please try again.', 'error');
+            } finally {
+                // Reset button state
+                refreshBtn.innerHTML = originalText;
+                refreshBtn.disabled = false;
+                refreshBtn.classList.remove('loading-button');
+                refreshBtn.style.transform = '';
+                refreshBtn.style.transition = '';
+            }
+        });
+
+        // Refresh analytics
+        document.getElementById('refresh-analytics').addEventListener('click', () => {
+            const selectedEventId = document.getElementById('event-selector').value;
+            if (selectedEventId) {
+                const selectedEvent = allEvents.find(e => e.id === selectedEventId);
+                if (selectedEvent) {
+                    showEventAnalytics(selectedEvent);
+                    showToast('Analytics refreshed successfully!', 'success');
+                }
+            } else {
+                showToast('Please select an event first', 'warning');
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            try {
+                await auth.signOut();
+                window.location.href = 'auth-new.html';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        });
+
+        // Theme toggle
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Beautiful modal functions for statistics
+        window.adminDashboardPage = {
+            showTotalEventsDetails: () => {
+                showModal('total-events-modal');
+                populateTotalEventsModal();
+            },
+            showUpcomingEventsDetails: () => {
+                showModal('upcoming-events-modal');
+                populateUpcomingEventsModal();
+            },
+
+
+            hideModal: (modalId) => {
+                hideModal(modalId);
+            }
+        };
+
+        // Hide all attendees modal
+        window.hideAllAttendeesModal = function() {
+            const modal = document.getElementById('all-attendees-modal');
+            if (modal) {
+                const modalContent = modal.querySelector('.card');
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        };
+
+        // Show modal function
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                const modalContent = modal.querySelector('.card');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+        }
+
+        // Hide modal function
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                const modalContent = modal.querySelector('.card');
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Populate total events modal
+        function populateTotalEventsModal() {
+            const container = document.getElementById('total-events-list');
+            if (!container) return;
+
+            if (allEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-brand-muted/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <p class="text-brand-muted">No events found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = allEvents.map(event => `
+                <div class="card p-4 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-brand-text mb-2">${event.title}</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                <div>
+                                    <span class="text-brand-muted">Category:</span>
+                                    <span class="text-brand-text ml-2 capitalize">${event.category || 'N/A'}</span>
+                                </div>
+                                <div>
+                                    <span class="text-brand-muted">Status:</span>
+                                    <span class="text-brand-text ml-2 capitalize">${event.status || 'N/A'}</span>
+                                </div>
+                                <div>
+                                    <span class="text-brand-muted">Attendees:</span>
+                                    <span class="text-brand-text ml-2">${event.attendeeCount || 0}</span>
+                                </div>
+                                <div>
+                                    <span class="text-brand-muted">Created:</span>
+                                    <span class="text-brand-text ml-2">${formatDate(event.createdAt)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="editEvent('${event.id}')" class="btn btn-primary px-3 py-2 text-sm hover:scale-105 transition-transform duration-300">
+                                Edit
+                            </button>
+                            <button onclick="deleteEvent('${event.id}')" class="btn btn-danger px-3 py-2 text-sm hover:scale-105 transition-transform duration-300">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Populate upcoming events modal
+        function populateUpcomingEventsModal() {
+            const container = document.getElementById('upcoming-events-list');
+            if (!container) return;
+
+            const now = new Date();
+            const upcomingEvents = allEvents.filter(event => {
+                if (!event.startAt) return false;
+                const eventDate = new Date(event.startAt.seconds * 1000);
+                return eventDate > now;
+            });
+
+            if (upcomingEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-brand-muted/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <p class="text-brand-muted">No upcoming events</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = upcomingEvents.map(event => `
+                <div class="card p-4 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-brand-text mb-2">${event.title}</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                <div>
+                                    <span class="text-brand-muted">Start:</span>
+                                    <span class="text-brand-text ml-2">${formatDate(event.startAt)}</span>
+                                </div>
+                                <div>
+                                    <span class="text-brand-muted">End:</span>
+                                    <span class="text-brand-text ml-2">${formatDate(event.endAt || event.startAt)}</span>
+                                </div>
+                                <div>
+                                    <span class="text-brand-muted">Location:</span>
+                                    <span class="text-brand-text ml-2">${event.location || 'N/A'}</span>
+                                </div>
+                                <div>
+                                    <span class="text-brand-muted">Attendees:</span>
+                                    <span class="text-brand-text ml-2">${event.attendeeCount || 0}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="editEvent('${event.id}')" class="btn btn-primary px-3 py-2 text-sm hover:scale-105 transition-transform duration-300">
+                                Edit
+                            </button>
+                            <button onclick="deleteEvent('${event.id}')" class="btn btn-danger px-3 py-2 text-sm hover:scale-105 transition-transform duration-300">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+                // Helper function to format dates
+        function formatDate(timestamp) {
+            if (!timestamp) return 'N/A';
+            
+            let date;
+            if (timestamp.toDate) {
+                date = timestamp.toDate();
+            } else if (timestamp.seconds) {
+                date = new Date(timestamp.seconds * 1000);
+            } else {
+                date = new Date(timestamp);
+            }
+            
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Setup statistics card click listeners
+        function setupStatisticsListeners() {
+            // Total Events card
+            const totalEventsCard = document.getElementById('total-events-card');
+            if (totalEventsCard) {
+                totalEventsCard.addEventListener('click', () => {
+                    console.log('Total events card clicked');
+                    showModal('total-events-modal');
+                    populateTotalEventsModal();
+                });
+            }
+
+            // Upcoming Events card
+            const upcomingEventsCard = document.getElementById('upcoming-events-card');
+            if (upcomingEventsCard) {
+                upcomingEventsCard.addEventListener('click', () => {
+                    console.log('Upcoming events card clicked');
+                    showModal('upcoming-events-modal');
+                    populateUpcomingEventsModal();
+                });
+            }
+
+            // Track Views card
+            const trackViewsCard = document.getElementById('track-views-card');
+            if (trackViewsCard) {
+                trackViewsCard.addEventListener('click', () => {
+                    console.log('Track views card clicked');
+                    // Focus on event selector
+                    const eventSelector = document.getElementById('event-selector');
+                    if (eventSelector) {
+                        eventSelector.focus();
+                        showToast('Select an event to view detailed analytics', 'info');
+                    }
+                });
+            }
+        }
+
+        // Global functions for attendee management
+        window.viewEventAttendees = async function(eventId, eventTitle) {
+            try {
+                console.log('Viewing attendees for event:', eventId, eventTitle);
+                showEventAttendeesModal(eventId, eventTitle);
+            } catch (error) {
+                console.error('Error viewing event attendees:', error);
+                showToast('Failed to load event attendees', 'error');
+            }
+        };
+
+        // Show event attendees modal (optimized)
+        async function showEventAttendeesModal(eventId, eventTitle) {
+            try {
+                console.log('Loading attendees for event:', eventId);
+                
+                // Show loading modal immediately
+                showEventAttendeesModalContent(eventTitle, [], true);
+                
+                // Use cached attendee data if available and recent
+                const now = Date.now();
+                if (attendeeCountsCache && (now - lastCacheUpdate) < CACHE_DURATION) {
+                    console.log('Using cached attendee data for modal');
+                    await loadAttendeesFromCache(eventId, eventTitle);
+                    return;
+                }
+                
+                // If no cache, load efficiently using the same approach as background loading
+                await loadAttendeesEfficiently(eventId, eventTitle);
+                
+            } catch (error) {
+                console.error('Error loading event attendees:', error);
+                showToast('Failed to load event attendees', 'error');
+            }
+        }
+        
+        // Load attendees from cache (fast)
+        async function loadAttendeesFromCache(eventId, eventTitle) {
+            try {
+                // Get all users in parallel
+                const allUsersRef = collection(db, 'users');
+                const allUsersSnapshot = await getDocs(allUsersRef);
+                
+                // Create a map of user data for quick lookup
+                const userMap = {};
+                allUsersSnapshot.docs.forEach(userDoc => {
+                    const userData = userDoc.data();
+                    userMap[userDoc.id] = userData;
+                    // Debug: Log user data structure for all users to identify the issue
+                    console.log(`User ${userDoc.id} data:`, userData);
+                    console.log(`User ${userDoc.id} displayName:`, userData.displayName);
+                    console.log(`User ${userDoc.id} name:`, userData.name);
+                    console.log(`User ${userDoc.id} email:`, userData.email);
+                });
+                
+                // Get all registrations for this event in parallel
+                const registrationPromises = allUsersSnapshot.docs.map(async (userDoc) => {
+                    try {
+                        const userRegistrationsRef = collection(db, 'users', userDoc.id, 'registrations');
+                        const eventRegistrationQuery = query(userRegistrationsRef, where('eventId', '==', eventId));
+                        const eventRegistrationSnapshot = await getDocs(eventRegistrationQuery);
+                        
+                        if (!eventRegistrationSnapshot.empty) {
+                            const registration = eventRegistrationSnapshot.docs[0].data();
+                            const userData = userMap[userDoc.id];
+                            const extractedName = extractUserName(userData);
+                            console.log(`Attendee found - User ID: ${userDoc.id}, Email: ${userData?.email}, Extracted Name: ${extractedName}`);
+                            return {
+                                userId: userDoc.id,
+                                userEmail: userData?.email || 'No email',
+                                userName: extractedName,
+                                registeredAt: registration.registeredAt,
+                                status: registration.status || 'registered'
+                            };
+                        }
+                        return null;
+                    } catch (error) {
+                        console.warn(`Failed to load registrations for user ${userDoc.id}:`, error);
+                        return null;
+                    }
+                });
+                
+                const attendeeResults = await Promise.all(registrationPromises);
+                const eventAttendees = attendeeResults.filter(attendee => attendee !== null);
+                
+                console.log('Found attendees from cache:', eventAttendees);
+                
+                // Update modal with attendees
+                updateEventAttendeesModalContent(eventTitle, eventAttendees);
+                
+            } catch (error) {
+                console.error('Error loading attendees from cache:', error);
+                showToast('Failed to load event attendees', 'error');
+            }
+        }
+        
+        // Load attendees efficiently (when no cache)
+        async function loadAttendeesEfficiently(eventId, eventTitle) {
+            try {
+                // Get all users and their registrations in parallel (same as background loading)
+                const allUsersRef = collection(db, 'users');
+                const allUsersSnapshot = await getDocs(allUsersRef);
+                
+                // Create all registration queries in parallel
+                const registrationPromises = allUsersSnapshot.docs.map(async (userDoc) => {
+                    try {
+                        const userRegistrationsRef = collection(db, 'users', userDoc.id, 'registrations');
+                        const userRegistrationsSnapshot = await getDocs(userRegistrationsRef);
+                        return {
+                            userId: userDoc.id,
+                            userData: userDoc.data(),
+                            registrations: userRegistrationsSnapshot.docs.map(doc => doc.data())
+                        };
+                    } catch (error) {
+                        console.warn(`Failed to load registrations for user ${userDoc.id}:`, error);
+                        return null;
+                    }
+                });
+                
+                const allUserData = await Promise.all(registrationPromises);
+                
+                // Filter attendees for this specific event
+                const eventAttendees = [];
+                allUserData.forEach(userData => {
+                    if (userData) {
+                        const eventRegistration = userData.registrations.find(reg => reg.eventId === eventId);
+                        if (eventRegistration) {
+                            const userDataObj = userData.userData;
+                            eventAttendees.push({
+                                userId: userData.userId,
+                                userEmail: userDataObj.email || 'No email',
+                                userName: extractUserName(userDataObj),
+                                registeredAt: eventRegistration.registeredAt,
+                                status: eventRegistration.status || 'registered'
+                            });
+                        }
+                    }
+                });
+                
+                console.log('Found attendees efficiently:', eventAttendees);
+                
+                // Update modal with attendees
+                updateEventAttendeesModalContent(eventTitle, eventAttendees);
+                
+            } catch (error) {
+                console.error('Error loading attendees efficiently:', error);
+                showToast('Failed to load event attendees', 'error');
+            }
+        }
+
+        // Show event attendees modal content
+        function showEventAttendeesModalContent(eventTitle, attendees, isLoading = false) {
+            // Create modal backdrop
+            const backdrop = document.createElement('div');
+            backdrop.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+            backdrop.id = 'event-attendees-backdrop';
+            
+            // Create modal content
+            const modal = document.createElement('div');
+            modal.className = 'card max-w-4xl w-full max-h-[90vh] flex flex-col transform scale-95 opacity-0 transition-all duration-300';
+            modal.id = 'event-attendees-modal';
+            
+            const content = isLoading ? 
+                `<div class="p-6 border-b border-white/10 flex-shrink-0">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-brand-text">Event Attendees: ${eventTitle}</h3>
+                        <button onclick="closeEventAttendeesModal()" class="text-brand-muted hover:text-brand-text transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-brand-muted text-sm mt-2">Loading attendees...</p>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6">
+                    <div class="text-center py-12">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-primary/20 to-brand-accent/20 rounded-2xl mb-4">
+                            <svg class="w-8 h-8 text-brand-primary animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <p class="text-brand-muted">Loading attendees...</p>
+                    </div>
+                </div>` :
+                `<div class="p-6 border-b border-white/10 flex-shrink-0">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-brand-text">Event Attendees: ${eventTitle}</h3>
+                        <button onclick="closeEventAttendeesModal()" class="text-brand-muted hover:text-brand-text transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-brand-muted text-sm mt-2">${attendees.length} registered attendees</p>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6" id="attendees-content">
+                    ${attendees.length === 0 ? 
+                        '<div class="text-center py-12"><p class="text-brand-muted">No attendees registered for this event yet.</p></div>' :
+                        attendees.map(attendee => `
+                            <div class="card p-4 mb-4 hover:shadow-lg transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-semibold text-brand-text">${attendee.userName}</h4>
+                                        <p class="text-brand-muted text-sm">${attendee.userEmail}</p>
+                                        <div class="flex items-center space-x-4 mt-2 text-sm">
+                                            <span class="text-brand-muted">Status: <span class="text-brand-text">${attendee.status}</span></span>
+                                            <span class="text-brand-muted">Registered: <span class="text-brand-text">${formatDate(attendee.registeredAt)}</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400">
+                                            Registered
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')
+                    }
+                </div>`;
+            
+            modal.innerHTML = content;
+            backdrop.appendChild(modal);
+            document.body.appendChild(backdrop);
+            
+            // Show modal with animation
+            setTimeout(() => {
+                modal.classList.remove('scale-95', 'opacity-0');
+                modal.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+        
+        // Update event attendees modal content
+        function updateEventAttendeesModalContent(eventTitle, attendees) {
+            const modal = document.getElementById('event-attendees-modal');
+            if (!modal) return;
+            
+            const header = modal.querySelector('.p-6.border-b');
+            const content = modal.querySelector('#attendees-content') || modal.querySelector('.p-6.overflow-y-auto');
+            
+            if (header) {
+                const attendeeCount = header.querySelector('p');
+                if (attendeeCount) {
+                    attendeeCount.textContent = `${attendees.length} registered attendees`;
+                }
+            }
+            
+            if (content) {
+                content.innerHTML = attendees.length === 0 ? 
+                    '<div class="text-center py-12"><p class="text-brand-muted">No attendees registered for this event yet.</p></div>' :
+                    attendees.map(attendee => `
+                        <div class="card p-4 mb-4 hover:shadow-lg transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <h4 class="text-lg font-semibold text-brand-text">${attendee.userName}</h4>
+                                    <p class="text-brand-muted text-sm">${attendee.userEmail}</p>
+                                    <div class="flex items-center space-x-4 mt-2 text-sm">
+                                        <span class="text-brand-muted">Status: <span class="text-brand-text">${attendee.status}</span></span>
+                                        <span class="text-brand-muted">Registered: <span class="text-brand-text">${formatDate(attendee.registeredAt)}</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400">
+                                        Registered
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        // Close event attendees modal
+        window.closeEventAttendeesModal = function() {
+            const backdrop = document.getElementById('event-attendees-backdrop');
+            if (backdrop) {
+                backdrop.remove();
+            }
+        };
+
+
+
+
+
+        // Event selector functionality
+        document.getElementById('event-selector').addEventListener('change', function() {
+            const selectedEventId = this.value;
+            if (selectedEventId) {
+                adminDashboardPage.loadEventAnalytics(selectedEventId);
+            } else {
+                document.getElementById('analytics-content').classList.add('hidden');
+            }
+        });
+
+        // Refresh analytics button
+        document.getElementById('refresh-analytics').addEventListener('click', function() {
+            const selectedEventId = document.getElementById('event-selector').value;
+            if (selectedEventId) {
+                adminDashboardPage.loadEventAnalytics(selectedEventId);
+            }
+        });
+
+        console.log('Admin dashboard script loaded');
+    </script>
+
+    <!-- Statistics Modals -->
+    <!-- Total Events Modal -->
+    <div id="total-events-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card max-w-4xl w-full max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+                <div class="p-6 border-b border-white/10">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-brand-text">All Events</h3>
+                        <button onclick="hideModal('total-events-modal')" class="text-brand-muted hover:text-brand-text transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+            </div>
+                </div>
+                <div class="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+                    <div id="total-events-list" class="space-y-4">
+                        <!-- Events will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Events Modal -->
+    <div id="upcoming-events-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card max-w-4xl w-full max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+                <div class="p-6 border-b border-white/10">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-brand-text">Upcoming Events Details</h3>
+                        <button onclick="adminDashboardPage.hideModal('upcoming-events-modal')" class="text-brand-muted hover:text-brand-text transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="upcoming-events-content" class="space-y-4">
+                        <!-- Content will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

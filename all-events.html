@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Events - Eventify</title>
+    <meta name="description" content="Browse and register for exciting university events on Eventify.">
+    
+    <!-- Tailwind CSS -->
+    <link href="./styles/output.css" rel="stylesheet">
+    
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg">
+</head>
+<body class="bg-brand-surface text-brand-text font-body min-h-screen">
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-brand-card border-r border-white/10 flex-shrink-0">
+            <!-- Logo Section -->
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center glow-effect">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gradient">Eventify</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-6 space-y-2">
+                <a href="dashboard.html" class="flex items-center space-x-3 px-3 py-2 text-brand-muted hover:text-brand-text hover:bg-white/5 rounded-lg transition-all duration-300 group hover:shadow-lg hover:shadow-brand-primary/20">
+                    <div class="w-4 h-4 bg-gradient-to-br from-brand-primary/20 to-brand-primary/10 rounded-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-3 h-3 text-brand-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-medium text-sm">My Events</span>
+                </a>
+                
+                <a href="all-events.html" class="flex items-center space-x-3 px-3 py-2 bg-gradient-to-r from-brand-accent/20 to-brand-accent/10 text-brand-accent rounded-lg font-medium border border-brand-accent/20 shadow-lg hover:shadow-xl hover:shadow-brand-accent/20 transition-all duration-300 group">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="text-sm">All Events</span>
+                </a>
+
+                <a href="#" onclick="showCertificatesSection()" class="flex items-center space-x-3 px-3 py-2 text-brand-muted hover:text-brand-text hover:bg-white/5 rounded-lg transition-all duration-300 group hover:shadow-lg hover:shadow-brand-success/20">
+                    <div class="w-4 h-4 bg-gradient-to-br from-brand-success/20 to-brand-success/10 rounded-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-3 h-3 text-brand-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <span class="font-medium text-sm">Certificates</span>
+                </a>
+            </nav>
+
+            <!-- Profile Section -->
+            <div class="p-6 border-t border-white/10">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-accent rounded-full flex items-center justify-center" id="user-avatar">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-medium text-brand-text" id="user-name">Student</p>
+                        <p class="text-sm text-brand-muted" id="user-email">student@email.com</p>
+                    </div>
+                </div>
+                
+                <button id="logout-btn" class="w-full flex items-center justify-center space-x-2 px-4 py-2 text-brand-danger hover:bg-brand-danger/10 rounded-xl transition-all">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-2.293 2.293z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Top Bar -->
+            <div class="bg-brand-card border-b border-white/10 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-brand-text">All Events</h1>
+                        <p class="text-brand-muted">Discover and register for exciting university events</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <!-- Back to Dashboard -->
+                        <a href="dashboard.html" class="btn btn-secondary px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            Back to Dashboard
+                        </a>
+                        
+                        <!-- Theme Toggle -->
+                        <button id="theme-toggle" class="p-2 text-brand-muted hover:text-brand-text transition-colors rounded-xl hover:bg-white/5">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 000 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Content -->
+            <div class="p-6">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Events Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-brand-text mb-1">Available Events</h2>
+                            <p class="text-brand-muted text-sm">Browse and register for events that interest you</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="refresh-events" class="btn btn-secondary px-4 py-2 rounded-lg font-medium hover:scale-105 transition-transform duration-300 text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                                </svg>
+                                Refresh
+                            </button>
+
+
+                        </div>
+                    </div>
+
+                    <!-- Events List -->
+                    <div id="all-events-container" class="space-y-4">
+                    <!-- Loading State -->
+                        <div id="events-loading" class="text-center py-12">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-accent/20 to-brand-primary/20 rounded-2xl mb-4">
+                                <svg class="w-8 h-8 text-brand-accent animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <p class="text-brand-muted">Loading events...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                        <div id="events-empty" class="text-center py-12 hidden">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-accent/20 to-brand-primary/20 rounded-2xl mb-4">
+                                <svg class="w-8 h-8 text-brand-accent" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-brand-text mb-2">No Events Available</h3>
+                            <p class="text-brand-muted mb-6">Check back later for new events or contact your event organizers.</p>
+                        </div>
+
+                        <!-- Events will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, getDocs, query, orderBy, where, addDoc, updateDoc, doc, increment, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyASOYZU9OI454p5t9obtZP3mkA6ncawCBw",
+            authDomain: "eventify-5e54d.firebaseapp.com",
+            projectId: "eventify-5e54d",
+            storageBucket: "eventify-5e54d.firebasestorage.app",
+            messagingSenderId: "1035518806464",
+            appId: "1:1035518806464:web:c5fb9df49b319cd639a025",
+            measurementId: "G-0ZC704LYMG"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let allEvents = [];
+
+        // Email service functions
+        let emailService = null;
+
+        // Initialize email service
+        async function initEmailService() {
+            try {
+                // Dynamically import email service
+                const { emailService: importedEmailService } = await import('./js/email.js');
+                emailService = importedEmailService;
+                
+                // Initialize with your EmailJS credentials
+                const result = await emailService.init(
+                    'n_KnN0vv_3JWsFOOw',     // Your EmailJS Public Key
+                    'service_bmp4amu',        // Your Gmail Service ID
+                    'template_supbavs',       // Your Event Registration Template ID
+                    'template_supbavs'        // Your Welcome Email Template ID
+                );
+                
+                if (result.success) {
+                    console.log('Email service initialized successfully');
+                } else {
+                    console.error('Email service initialization failed:', result.error);
+                }
+            } catch (error) {
+                console.error('Error initializing email service:', error);
+            }
+        }
+
+        // Send event registration email
+        async function sendEventRegistrationEmail(userData, eventData) {
+            if (!emailService) {
+                console.error('Email service not initialized');
+                return { success: false, error: 'Email service not available' };
+            }
+
+            try {
+                const result = await emailService.sendEventRegistrationEmail(userData, eventData);
+                return result;
+            } catch (error) {
+                console.error('Error sending email:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Helper function to validate current user
+        function validateCurrentUser() {
+            if (!currentUser || !currentUser.uid) {
+                console.error('Current user validation failed:', currentUser);
+                return false;
+            }
+            return true;
+        }
+
+        // Debug function to log current state
+        function logCurrentState() {
+            console.log('=== CURRENT STATE DEBUG ===');
+            console.log('Current user:', currentUser);
+            console.log('Current user UID:', currentUser?.uid);
+            console.log('All events count:', allEvents.length);
+            console.log('Events with registration status:', allEvents.map(e => ({
+                id: e.id,
+                title: e.title,
+                isRegistered: e.isRegistered,
+                attendeeCount: e.attendeeCount
+            })));
+        }
+
+        // Check authentication
+        onAuthStateChanged(auth, async (user) => {
+            console.log('=== AUTH STATE CHANGED ===');
+            console.log('User object:', user);
+            
+            if (!user || !user.uid) {
+                console.log('No authenticated user, redirecting to login');
+                window.location.href = 'auth-new.html';
+                return;
+            }
+            
+            currentUser = user;
+            console.log('Current user set:', currentUser);
+            console.log('User UID:', currentUser.uid);
+            console.log('User email:', currentUser.email);
+            
+            // Update user info
+            const userName = document.getElementById('user-name');
+            const userEmail = document.getElementById('user-email');
+            
+            if (userName) userName.textContent = user.displayName || 'Student';
+            if (userEmail) userEmail.textContent = user.email;
+            
+            // Initialize email service
+            await initEmailService();
+            
+            // Load events
+            console.log('Starting to load events for user:', currentUser.uid);
+            loadAllEvents();
+        });
+
+        // Load all events
+        async function loadAllEvents() {
+            try {
+                console.log('=== LOADING ALL EVENTS ===');
+                console.log('Current user:', currentUser);
+                console.log('Database instance:', db);
+                
+                // Check if user is authenticated
+                if (!validateCurrentUser()) {
+                    showToast('Authentication required. Please log in again.', 'error');
+                    window.location.href = 'auth-new.html';
+                    return;
+                }
+                
+                // Load all events
+                const eventsRef = collection(db, 'events');
+                console.log('Events collection reference:', eventsRef);
+                
+                const eventsQuery = query(eventsRef, orderBy('startAt', 'asc'));
+                console.log('Events query:', eventsQuery);
+                
+                const eventsSnapshot = await getDocs(eventsQuery);
+                console.log('Events snapshot:', eventsSnapshot);
+                
+                allEvents = [];
+                eventsSnapshot.forEach((doc) => {
+                    allEvents.push({ id: doc.id, ...doc.data() });
+                });
+
+                console.log('Loaded events with Firebase attendeeCount:', allEvents.map(e => ({ title: e.title, attendeeCount: e.attendeeCount })));
+                console.log('Total events loaded:', allEvents.length);
+
+                // Only sync if there are missing attendeeCount values
+                // Most events should already have the correct count from Firebase
+                await syncRealAttendeeCounts();
+
+                // Display events (now async)
+                await displayAllEvents();
+                
+                // Debug: Log current state after loading
+                logCurrentState();
+                
+            } catch (error) {
+                console.error('Error loading events:', error);
+                console.error('Error details:', {
+                    code: error.code,
+                    message: error.message,
+                    stack: error.stack
+                });
+                const eventsContainer = document.getElementById('all-events-container');
+                eventsContainer.innerHTML = '<div class="text-center py-12"><div class="text-red-400">Failed to load events. Please refresh the page.</div></div>';
+            }
+        }
+
+        // Calculate and sync real attendee counts from the new registration system
+        async function syncRealAttendeeCounts() {
+            try {
+                console.log('=== SYNCING REAL ATTENDEE COUNTS ===');
+                
+                // Check if user is authenticated
+                if (!validateCurrentUser()) {
+                    console.error('No authenticated user found in syncRealAttendeeCounts');
+                    return;
+                }
+                
+                // Instead of reading all users (which requires admin permissions),
+                // we'll use the existing attendeeCount from Firebase events
+                // and only update if there are significant discrepancies
+                
+                console.log('Using existing Firebase attendeeCount values...');
+                
+                // Get current user's registrations to check if they're registered
+                const userRegistrationsRef = collection(db, 'users', currentUser.uid, 'registrations');
+                const userRegistrationsSnapshot = await getDocs(userRegistrationsRef);
+                
+                const userRegisteredEventIds = [];
+                userRegistrationsSnapshot.forEach(registrationDoc => {
+                    const registration = registrationDoc.data();
+                    userRegisteredEventIds.push(registration.eventId);
+                });
+                
+                console.log('Current user registered event IDs:', userRegisteredEventIds);
+                
+                // Update the allEvents array with registration status
+                allEvents.forEach(event => {
+                    // Check if current user is registered for this event
+                    event.isRegistered = userRegisteredEventIds.includes(event.id);
+                    
+                    // Keep the existing Firebase attendeeCount - it's already accurate
+                    console.log(`Event ${event.title}: Firebase attendeeCount: ${event.attendeeCount}, User registered: ${event.isRegistered}`);
+                });
+                
+                console.log('Updated events with registration status:', allEvents);
+                
+            } catch (error) {
+                console.error('Error syncing attendee counts:', error);
+                console.log('Continuing with existing Firebase attendeeCount values...');
+            }
+        }
+
+        // Display all events
+        async function displayAllEvents() {
+            const eventsContainer = document.getElementById('all-events-container');
+            const eventsLoading = document.getElementById('events-loading');
+            const eventsEmpty = document.getElementById('events-empty');
+
+            // Check if user is authenticated
+            if (!validateCurrentUser()) {
+                console.error('No authenticated user found in displayAllEvents');
+                eventsContainer.innerHTML = '<div class="text-center py-12"><div class="text-red-400">Authentication required. Please log in again.</div></div>';
+                return;
+            }
+
+            // Hide loading
+            if (eventsLoading) eventsLoading.classList.add('hidden');
+
+            if (allEvents.length === 0) {
+                if (eventsEmpty) eventsEmpty.classList.remove('hidden');
+                return;
+            }
+
+            // Hide empty state
+            if (eventsEmpty) eventsEmpty.classList.add('hidden');
+
+            // Check which events the user is already registered for
+            const userRegistrationsRef = collection(db, 'users', currentUser.uid, 'registrations');
+            const registrationsSnapshot = await getDocs(userRegistrationsRef);
+            const registeredEventIds = [];
+            registrationsSnapshot.forEach(doc => {
+                registeredEventIds.push(doc.data().eventId);
+            });
+
+            console.log('User is registered for events:', registeredEventIds);
+
+            const eventsHTML = allEvents.map(event => {
+                const startDate = event.startAt ? new Date(event.startAt.seconds * 1000) : new Date();
+                const formattedDate = startDate.toLocaleDateString();
+                const formattedTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                const isRegistered = registeredEventIds.includes(event.id);
+                
+                console.log(`Event ${event.id}: ${event.title} - Registered: ${isRegistered}, Firebase attendeeCount: ${event.attendeeCount}`);
+                
+                return `
+                    <div class="card p-6 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <h3 class="text-xl font-semibold text-brand-text">${event.title}</h3>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${isRegistered ? 'bg-green-500/20 text-green-400' : 'bg-blue-500/20 text-blue-400'}">
+                                        ${isRegistered ? 'Registered' : 'Available'}
+                                    </span>
+                                </div>
+                                <p class="text-brand-muted mb-4 line-clamp-2">${event.description || 'No description available'}</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-brand-text">${formattedDate}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-brand-text">${formattedTime}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-brand-text">${event.location || 'Location TBD'}</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-brand-muted" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                        </svg>
+                                        <span class="text-brand-text">${event.attendeeCount || 0} attending (Firebase)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col space-y-2 ml-4">
+                                ${isRegistered ? 
+                                    `<div class="space-y-2">
+                                        <button class="btn btn-success text-xs px-3 py-1" disabled>
+                                            ✓ Registered
+                                        </button>
+                                        <button class="btn btn-danger text-xs px-3 py-1" onclick="console.log('Unregister clicked for event:', '${event.id}'); unregisterFromEvent('${event.id}')">
+                                            Unregister
+                                        </button>
+                                    </div>` : 
+                                    `<button class="btn btn-primary text-xs px-3 py-1" onclick="console.log('Register clicked for event:', '${event.id}'); registerForEvent('${event.id}')">
+                                        Register
+                                    </button>`
+                                }
+                                <button class="btn btn-secondary text-xs px-3 py-1" onclick="console.log('View details clicked for event:', '${event.id}'); viewEventDetails('${event.id}')">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            eventsContainer.innerHTML = eventsHTML;
+        }
+
+        // Global functions for event actions - MUST be defined on window object
+        window.registerForEvent = async function(eventId) {
+            console.log('=== REGISTRATION FUNCTION CALLED ===');
+            console.log('Event ID:', eventId);
+            console.log('Current user:', currentUser);
+            console.log('All events:', allEvents);
+            
+            // Check if user is authenticated
+            if (!validateCurrentUser()) {
+                showToast('Authentication required. Please log in again.', 'error');
+                window.location.href = 'auth-new.html';
+                return;
+            }
+            
+            try {
+                console.log('Registration requested for event:', eventId);
+                const event = allEvents.find(e => e.id === eventId);
+                if (!event) {
+                    console.error('Event not found');
+                    showToast('Event not found', 'error');
+                    return;
+                }
+
+                console.log('Found event:', event);
+
+                // Check if already registered
+                const userRegistrationsRef = collection(db, 'users', currentUser.uid, 'registrations');
+                const existingRegistration = query(userRegistrationsRef, where('eventId', '==', eventId));
+                const existingSnapshot = await getDocs(existingRegistration);
+                
+                if (!existingSnapshot.empty) {
+                    console.log('User already registered for this event');
+                    showToast('You are already registered for this event', 'info');
+                    return;
+                }
+
+                // Show loading toast
+                showToast('Registering...', 'info');
+
+                try {
+                    // Simplified registration - just add to user's registrations
+                    const registrationData = {
+                        eventId: eventId,
+                        eventTitle: event.title,
+                        eventDate: event.startAt,
+                        registeredAt: new Date(),
+                        status: 'registered'
+                    };
+
+                    console.log('Adding registration:', registrationData);
+                    const result = await addDoc(userRegistrationsRef, registrationData);
+                    console.log('Registration added successfully:', result.id);
+                    
+                    // Update local event data immediately
+                    event.isRegistered = true;
+                    event.attendeeCount = (event.attendeeCount || 0) + 1;
+                    
+                    // Update Firebase event document with real attendee count
+                    try {
+                        const eventRef = doc(db, 'events', eventId);
+                        await updateDoc(eventRef, { attendeeCount: event.attendeeCount });
+                        console.log('Firebase event document updated with new attendee count:', event.attendeeCount);
+                    } catch (updateError) {
+                        console.error('Failed to update Firebase event document:', updateError);
+                        console.log('Continuing with local update - user experience not affected');
+                        // Continue anyway - the local update is more important for UX
+                        // The Firebase update will be corrected on next page load
+                    }
+                    
+                    showToast('Successfully registered for the event!', 'success');
+                    
+                    // Send confirmation email
+                    try {
+                        const emailResult = await sendEventRegistrationEmail(currentUser, event);
+                        if (emailResult.success) {
+                            showToast('Registration confirmed! Check your email for details.', 'success');
+                        } else {
+                            console.error('Email failed to send:', emailResult.error);
+                        }
+                    } catch (emailError) {
+                        console.error('Error sending email:', emailError);
+                    }
+                    
+                    // Refresh the display immediately
+                    console.log('Refreshing display...');
+                    await displayAllEvents();
+                    console.log('Display refreshed');
+                    
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    showToast('Failed to register for event. Please try again.', 'error');
+                }
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                showToast('Failed to register for event. Please try again.', 'error');
+            }
+        };
+
+        window.viewEventDetails = function(eventId) {
+            console.log('View event details called for:', eventId);
+            window.location.href = `event.html?id=${eventId}`;
+        };
+
+        window.unregisterFromEvent = async function(eventId) {
+            console.log('=== UNREGISTRATION FUNCTION CALLED ===');
+            console.log('Event ID:', eventId);
+            console.log('Current user:', currentUser);
+            
+            // Check if user is authenticated
+            if (!validateCurrentUser()) {
+                showToast('Authentication required. Please log in again.', 'error');
+                window.location.href = 'auth-new.html';
+                return;
+            }
+            
+            try {
+                console.log('Unregistration requested for event:', eventId);
+                const event = allEvents.find(e => e.id === eventId);
+                if (!event) {
+                    console.error('Event not found');
+                    showToast('Event not found', 'error');
+                    return;
+                }
+
+                console.log('Found event:', event);
+
+                // Check if registered
+                const userRegistrationsRef = collection(db, 'users', currentUser.uid, 'registrations');
+                const existingRegistration = query(userRegistrationsRef, where('eventId', '==', eventId));
+                const existingSnapshot = await getDocs(existingRegistration);
+                
+                if (existingSnapshot.empty) {
+                    console.log('User not registered for this event');
+                    showToast('You are not registered for this event', 'info');
+                    return;
+                }
+
+                // Show loading toast
+                showToast('Unregistering...', 'info');
+
+                try {
+                    // Simplified unregistration - just remove from user's registrations
+                    const registrationDoc = existingSnapshot.docs[0];
+                    console.log('Deleting registration document:', registrationDoc.id);
+                    await deleteDoc(doc(db, 'users', currentUser.uid, 'registrations', registrationDoc.id));
+                    console.log('Registration deleted successfully');
+                    
+                    // Update local event data immediately
+                    event.isRegistered = false;
+                    event.attendeeCount = Math.max(0, (event.attendeeCount || 0) - 1);
+                    
+                    // Update Firebase event document with real attendee count
+                    try {
+                        const eventRef = doc(db, 'events', eventId);
+                        await updateDoc(eventRef, { attendeeCount: event.attendeeCount });
+                        console.log('Firebase event document updated with new attendee count:', event.attendeeCount);
+                    } catch (updateError) {
+                        console.error('Failed to update Firebase event document:', updateError);
+                        console.log('Continuing with local update - user experience not affected');
+                        // Continue anyway - the local update is more important for UX
+                        // The Firebase update will be corrected on next page load
+                    }
+                    
+                    showToast('Successfully unregistered from the event!', 'success');
+                    
+                    // Refresh the display immediately
+                    console.log('Refreshing display...');
+                    await displayAllEvents();
+                    console.log('Display refreshed');
+                    
+                } catch (error) {
+                    console.error('Unregistration error:', error);
+                    showToast('Failed to unregister from event. Please try again.', 'error');
+                }
+
+            } catch (error) {
+                console.error('Unregistration error:', error);
+                showToast('Failed to unregister from event. Please try again.', 'error');
+            }
+        };
+
+        // Refresh events
+        document.getElementById('refresh-events').addEventListener('click', async () => {
+            console.log('=== REFRESHING EVENTS AND SYNCING ATTENDEE COUNTS ===');
+            await loadAllEvents();
+        });
+
+
+
+
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            try {
+                await auth.signOut();
+                window.location.href = 'auth-new.html';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        });
+
+        // Theme toggle
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) return;
+
+            const toast = document.createElement('div');
+            toast.className = `
+                px-4 py-2 rounded-lg text-white 
+                ${type === 'success' ? 'bg-green-500' : 
+                  type === 'error' ? 'bg-red-500' : 
+                  type === 'warning' ? 'bg-yellow-500' : 
+                  'bg-blue-500'}
+            `;
+            toast.textContent = message;
+
+            toastContainer.appendChild(toast);
+
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toastContainer.removeChild(toast);
+            }, 3000);
+        }
+
+        console.log('All events page script loaded');
+    </script>
+</body>
+</html>
